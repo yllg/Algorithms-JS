@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 方法一：模拟
+        // 时间复杂度： O(P)，其中 P 是数组 products 和 prices 的长度
+        // 空间复杂度：O(P)
+        var Cashier = function (n, discount, products, prices) {
+            this.n = n;
+            this.discount = discount;
+            this.customId = 0;
+            this.price = {};
+
+            for (let i = 0; i < products.length; i++) {
+                this.price[products[i]] = prices[i];
+            }
+        };
+
+        Cashier.prototype.getBill = function (product, amount) {
+            this.customId++;
+            let payment = 0.0;
+
+            for (let i = 0; i < product.length; i++) {
+                payment += this.price[product[i]] * amount[i];
+            }
+
+            if (this.customId % this.n === 0) {
+                payment -= payment * this.discount / 100.0;
+            }
+
+            return payment;
+        };
+
+    </script>
+</body>
+
+</html>
