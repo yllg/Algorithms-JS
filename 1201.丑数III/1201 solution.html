@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 方法一：二分查找 + 容斥原理
+        // 时间复杂度：O(logV+logC)
+        // 空间复杂度：O(1)
+        var nthUglyNumber = function (n, a, b, c) {
+            // 预处理四个最小公倍数，使得每次计算 f(x) 只需要 O(1) 时间
+            const lab = lcm(a, b);
+            const lac = lcm(a, c);
+            const lbc = lcm(b, c);
+            const labc = lcm(lab, c);
+
+            // 二分最小的满足 f(x) >= n 的 x，即为第 n 个丑数
+            let lo = 1;
+            let hi = 2000000000;
+            while (lo < hi) {
+                const mid = lo + Math.floor((hi - lo) / 2);
+                if (countUgly(mid, a, b, c, lab, lac, lbc, labc) >= n) {
+                    hi = mid;
+                } else {
+                    lo = mid + 1;
+                }
+            }
+            return lo;
+        };
+
+        // 容斥原理：计算 [1, x] 中丑数的个数
+        function countUgly(x, a, b, c, lab, lac, lbc, labc) {
+            return Math.floor(x / a) + Math.floor(x / b) + Math.floor(x / c)
+                - Math.floor(x / lab) - Math.floor(x / lac) - Math.floor(x / lbc) + Math.floor(x / labc);
+        }
+
+        // 答案不超过 2 * 10^9，超过该上界的最小公倍数在计数时恒不产生贡献，
+        // 将其截断为 2 * 10^9 + 1 可以避免超出 Number 的精确表示范围
+        function lcm(x, y) {
+            return Math.min(x / gcd(x, y) * y, 2000000001);
+        }
+
+        function gcd(x, y) {
+            while (y !== 0) {
+                [x, y] = [y, x % y];
+            }
+            return x;
+        }
+
+        // test
+        let n = 3, a = 2, b = 3, c = 5
+        console.log(nthUglyNumber(n, a, b, c));
+    </script>
+</body>
+
+</html>
