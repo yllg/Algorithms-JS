@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 方法一：贪心
+        // 时间复杂度：O(n)
+        // 空间复杂度：O(1)
+        var minimumBuckets = function (hamsters) {
+            const n = hamsters.length;
+            let ans = 0;
+            for (let i = 0; i < n; ++i) {
+                if (hamsters[i] === 'H') {
+                    if (i + 1 < n && hamsters[i + 1] === '.') {
+                        ++ans;
+                        // 直接跳过后续的两个位置
+                        i += 2;
+                    }
+                    else if (i - 1 >= 0 && hamsters[i - 1] === '.') {
+                        ++ans;
+                    }
+                    else {
+                        return -1;
+                    }
+                }
+            }
+            return ans;
+        };
+
+        // test
+        let hamsters = "H..H"
+        console.log(minimumBuckets(hamsters));
+    </script>
+</body>
+
+</html>
