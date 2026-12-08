@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 方法一：前缀和
+        // 时间复杂度: O(n)
+        // 空间复杂度: O(1)
+        var minimumAverageDifference = function (nums) {
+            const n = nums.length;
+            const total = nums.reduce((sum, x) => sum + x, 0);
+            let prefix = 0, minDiff = Infinity, ans = 0;
+            for (let i = 0; i < n; i++) {
+                prefix += nums[i];
+                const left = Math.floor(prefix / (i + 1));
+                const right = i + 1 < n ? Math.floor((total - prefix) / (n - i - 1)) : 0;
+                const diff = Math.abs(left - right);
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    ans = i;
+                }
+            }
+            return ans;
+        };
+
+        // test
+        let nums = [2, 5, 3, 9, 5, 3]
+        console.log(minimumAverageDifference(nums));
+    </script>
+</body>
+
+</html>
