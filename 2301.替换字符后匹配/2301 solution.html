@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 方法一：预处理哈希表 + 暴力枚举
+        // 时间复杂度：O(q+nm)
+        // 空间复杂度：哈希表最多保存 O(∣Σ∣+min(q,∣Σ∣^2)) 
+        var matchReplacement = function (s, sub, mappings) {
+            const n = s.length;
+            const m = sub.length;
+            const mapping = new Map();
+            for (const p of mappings) {
+                if (!mapping.has(p[0])) {
+                    mapping.set(p[0], new Set());
+                }
+                mapping.get(p[0]).add(p[1]);
+            }
+            for (let i = 0; i < n - m + 1; i++) {
+                for (let j = 0; j < m; j++) {
+                    if (s[i + j] !== sub[j] && !mapping.get(sub[j])?.has(s[i + j])) {
+                        break;
+                    }
+                    if (j === m - 1) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        };
+
+        // 方法二：位运算 + 暴力枚举
+        // 时间复杂度：O(∣Σ∣ + q + nm)
+        // 空间复杂度：哈希表最多保存 O(∣Σ∣) 
+        function id(c) {
+            if ('0' <= c && c <= '9') {
+                return c.charCodeAt(0) - '0'.charCodeAt(0);
+            }
+            if ('A' <= c && c <= 'Z') {
+                return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+            }
+            return c.charCodeAt(0) - 'a'.charCodeAt(0) + 36;
+        }
+
+        var matchReplacement = function (s, sub, mappings) {
+            const n = s.length;
+            const m = sub.length;
+            const allowed = new Array(62);
+            for (let i = 0; i < 62; i++) {
+                allowed[i] = 1n << BigInt(i);
+            }
+            for (const p of mappings) {
+                allowed[id(p[0])] |= 1n << BigInt(id(p[1]));
+            }
+            for (let i = 0; i < n - m + 1; i++) {
+                for (let j = 0; j < m; j++) {
+                    if ((allowed[id(sub[j])] & (1n << BigInt(id(s[i + j])))) === 0n) {
+                        break;
+                    }
+                    if (j === m - 1) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        };
+    </script>
+</body>
+
+</html>
