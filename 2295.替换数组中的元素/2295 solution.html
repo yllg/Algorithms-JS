@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 方法一：哈希表 + 正序遍历
+        // 空间复杂度：O(n)；n 和 m 分别是数组 nums 和 operations 的长度。
+        // 空间复杂度：O(n)
+        var arrayChange = function (nums, operations) {
+            const n = nums.length;
+            const pos = new Map();
+            for (let i = 0; i < n; i++) {
+                pos.set(nums[i], i);
+            }
+
+            for (const [x, y] of operations) {
+                const index = pos.get(x);
+                nums[index] = y;
+                pos.delete(x);
+                pos.set(y, index);
+            }
+
+            return nums;
+        };
+
+        // 方法二：哈希表 + 逆序遍历
+        // 时间复杂度：O(n+m)；n 和 m 分别是数组 nums 和 operations 的长度。
+        // 空间复杂度：O(n)
+        var arrayChange = function (nums, operations) {
+            const trans = new Map();
+            const m = operations.length;
+            for (let i = m - 1; i >= 0; --i) {
+                const [x, y] = operations[i];
+                trans.set(x, trans.has(y) ? trans.get(y) : y);
+            }
+
+            for (let i = 0; i < nums.length; i++) {
+                if (trans.has(nums[i])) {
+                    nums[i] = trans.get(nums[i]);
+                }
+            }
+            return nums;
+        };
+
+        // test
+        let nums = [1, 2, 4, 6], operations = [[1, 3], [4, 7], [6, 1]]
+        console.log(arrayChange(nums, operations));
+    </script>
+</body>
+
+</html>
