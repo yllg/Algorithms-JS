@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 方法一：动态规划 + 遍历源串
+        // 时间复杂度：O(n+m)
+        // 空间复杂度：O(1)
+        var canMakeSubsequence = function (s, t) {
+            if (s.length > t.length) {
+                return false;
+            }
+
+            let a = -1;
+            let b = -1;
+
+            for (const ch of s) {
+                while (b + 1 < t.length && t[b + 1] !== ch) {
+                    b++;
+                }
+                b = Math.min(a + 1, b + 1);
+
+                while (a + 1 < t.length && t[a + 1] !== ch) {
+                    a++;
+                }
+                a++;
+
+                if (b >= t.length) {
+                    return false;
+                }
+            }
+
+            return true;
+        };
+
+        // 方法二：动态规划 + 遍历目标串
+        // 时间复杂度：O(n+m)
+        // 空间复杂度：O(n)
+        var canMakeSubsequence = function (s, t) {
+            const n = s.length, m = t.length;
+            if (n > m) {
+                return false;
+            }
+
+            const suf = new Array(n + 1).fill(-1);
+            suf[n] = m;
+            let j = m - 1;
+            for (let i = n - 1; i >= 1; i--) {
+                while (j >= 0 && t[j] !== s[i]) {
+                    j--;
+                }
+                if (j < 0) {
+                    break;
+                }
+                suf[i] = j;
+                j--;
+            }
+
+            let pre = -1;
+            for (let i = 0; i < n; i++) {
+                if (suf[i + 1] - pre >= 2) {
+                    return true;
+                }
+                pre++;
+                while (pre < m && t[pre] !== s[i]) {
+                    pre++;
+                }
+                if (pre >= m) {
+                    break;
+                }
+            }
+
+            return false;
+        };
+
+
+    </script>
+</body>
+
+</html>
