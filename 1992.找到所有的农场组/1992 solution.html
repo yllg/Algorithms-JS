@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 方法一：模拟
+        // 时间复杂度: O(mn)
+        // 空间复杂度: O(1)
+        var findFarmland = function (land) {
+            const m = land.length, n = land[0].length;
+            const ans = [];
+            for (let i = 0; i < m; i++) {
+                for (let j = 0; j < n; j++) {
+                    if (land[i][j] === 0 || (i > 0 && land[i - 1][j] === 1) ||
+                        (j > 0 && land[i][j - 1] === 1)) {
+                        continue;
+                    }
+                    let r = i, c = j;
+                    while (r + 1 < m && land[r + 1][j] === 1) {
+                        r++;
+                    }
+                    while (c + 1 < n && land[i][c + 1] === 1) {
+                        c++;
+                    }
+                    ans.push([i, j, r, c]);
+                }
+            }
+            return ans;
+        };
+
+        // test
+        let land = [[1, 0, 0], [0, 1, 1], [0, 1, 1]]
+        console.log(findFarmland(land));
+    </script>
+</body>
+
+</html>
