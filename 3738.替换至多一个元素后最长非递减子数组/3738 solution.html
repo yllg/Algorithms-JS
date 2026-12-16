@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 方法一：枚举非递减段
+        // 时间复杂度: O(n)
+        // 空间复杂度: O(1)
+        var longestSubarray = function (nums) {
+            const n = nums.length;
+            let ans = 1, pre = 0;
+            let l = 0;
+            while (l < n) {
+                let r = l;
+                while (r + 1 < n && nums[r] <= nums[r + 1]) {
+                    r++;
+                }
+                const length = r - l + 1;
+                ans = Math.max(ans, Math.min(n, length + 1));
+                if (l > 0 && (pre === 1 || length === 1 || nums[l - 2] <= nums[l] || nums[l - 1] <= nums[l + 1])) {
+                    ans = Math.max(ans, pre + length);
+                }
+                pre = length;
+                l = r + 1;
+            }
+            return ans;
+        };
+
+        // test
+        let nums = [1, 2, 3, 1, 2]
+        console.log(longestSubarray(nums));
+    </script>
+</body>
+
+</html>
