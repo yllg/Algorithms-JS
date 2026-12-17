@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 方法一：前后缀分解
+        // 时间复杂度：O(n)
+        // 空间复杂度：O(n)
+        var longestArithmetic = function (nums) {
+            const n = nums.length;
+
+            // pre[i]：以 nums[i] 结尾的最长等差子数组
+            // 分别记录长度和公差
+            const pre = Array.from(
+                { length: n }, () => [1, 0]
+            );
+
+            let ans = 1;
+
+            for (let i = 1; i < n; i++) {
+                const d = nums[i] - nums[i - 1];
+
+                if (pre[i - 1][1] === d) {
+                    pre[i] = [pre[i - 1][0] + 1, d];
+                }
+                else {
+                    pre[i] = [2, d];
+                }
+
+                ans = Math.max(ans, pre[i][0]);
+            }
+
+            // 整个数组已经是等差子数组
+            if (ans === n) {
+                return n;
+            }
+
+            // 修改最长等差子数组相邻的一个元素，
+            // 一定可以使其长度增加 1
+            ans++;
+
+            // suf[i]：以 nums[i] 开始的最长等差子数组
+            const suf = Array.from(
+                { length: n }, () => [1, 0]
+            );
+
+            for (let i = n - 2; i >= 0; i--) {
+                const d = nums[i + 1] - nums[i];
+
+                if (suf[i + 1][1] === d) {
+                    suf[i] = [suf[i + 1][0] + 1, d];
+                }
+                else {
+                    suf[i] = [2, d];
+                }
+            }
+
+            // 枚举被修改的元素
+            for (let i = 1; i < n - 1; i++) {
+                const d = nums[i + 1] - nums[i - 1];
+
+                // 修改后的元素必须是整数
+                if (d % 2 !== 0) {
+                    continue;
+                }
+
+                const diff = d / 2;
+
+                // 情况一：向左侧等差子数组末尾增加两个元素
+                if (pre[i - 1][1] === diff) {
+                    ans = Math.max(ans, pre[i - 1][0] + 2);
+                }
+
+                // 情况二：向右侧等差子数组开头增加两个元素
+                if (suf[i + 1][1] === diff) {
+                    ans = Math.max(ans, suf[i + 1][0] + 2);
+                }
+
+                // 情况三：连接左右两个等差子数组
+                if (pre[i - 1][1] === diff && suf[i + 1][1] === diff) {
+                    ans = Math.max(ans, pre[i - 1][0] + suf[i + 1][0] + 1);
+                }
+            }
+
+            return ans;
+        };
+
+    </script>
+</body>
+
+</html>
