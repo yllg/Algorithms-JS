@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 方法一：动态规划 + 费用提前计算
+        // 时间复杂度：O(n^2)
+        // 空间复杂度：O(n)
+        var minimumCost = function (nums, cost, k) {
+            const n = nums.length;
+            const s = new Array(n + 1).fill(0);
+            const c = new Array(n + 1).fill(0);
+            for (let i = 0; i < n; ++i) {
+                s[i + 1] = s[i] + nums[i];
+                c[i + 1] = c[i] + cost[i];
+            }
+
+            const f = new Array(n + 1).fill(Infinity);
+            f[0] = 0;
+            for (let i = 1; i <= n; ++i) {
+                for (let j = 0; j < i; ++j) {
+                    const val = f[j] + s[i] * (c[i] - c[j]) + k * (c[n] - c[j]);
+                    if (val < f[i]) {
+                        f[i] = val;
+                    }
+                }
+            }
+            return f[n];
+        };
+
+
+        // 方法二：斜率优化（单调队列维护下凸壳）
+        // 时间复杂度：O(n)
+        // 空间复杂度：O(n)
+        var minimumCost = function (nums, cost, k) {
+            const n = nums.length;
+            const s = new Array(n + 1).fill(0);
+            const c = new Array(n + 1).fill(0);
+            for (let i = 0; i < n; ++i) {
+                s[i + 1] = s[i] + nums[i];
+                c[i + 1] = c[i] + cost[i];
+            }
+
+            const f = new Array(n + 1).fill(0);
+            const q = new Int32Array(n + 1);
+            let head = 0, tail = 1;
+
+            for (let i = 1; i <= n; ++i) {
+                const slope = s[i] + k;
+                while (tail - head >= 2) {
+                    const a = q[head], b = q[head + 1];
+                    if (f[b] - f[a] <= slope * (c[b] - c[a])) {
+                        ++head;
+                    } else {
+                        break;
+                    }
+                }
+
+                const j = q[head];
+                f[i] = f[j] + s[i] * (c[i] - c[j]) + k * (c[n] - c[j]);
+
+                while (tail - head >= 2) {
+                    const a = q[tail - 2], b = q[tail - 1];
+                    if (BigInt(f[b] - f[a]) * BigInt(c[i] - c[b]) >= BigInt(f[i] - f[b]) * BigInt(c[b] - c[a])) {
+                        --tail;
+                    } else {
+                        break;
+                    }
+                }
+                q[tail++] = i;
+            }
+            return f[n];
+        };
+
+        // test
+        let nums = [3, 1, 4], cost = [4, 6, 6], k = 1
+        console.log(minimumCost(nums, cost, k));
+    </script>
+</body>
+
+</html>
