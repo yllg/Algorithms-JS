@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 方法一：贪心 + 排序
+        // 时间复杂度：O(n+∣Σ∣log∣Σ∣)
+        // 时间复杂度：O(∣Σ∣)
+        var minDeletion = function (s, k) {
+            const cnt = new Array(26).fill(0);
+            for (const c of s) {
+                cnt[c.charCodeAt(0) - 97]++;
+            }
+            cnt.sort((a, b) => a - b);
+            let sum = 0;
+            for (let i = 0; i < 26 - k; i++) {
+                sum += cnt[i];
+            }
+            return sum;
+        };
+
+        // test
+        let s = "yyyzz", k = 1
+        console.log(minDeletion(s, k));
+    </script>
+</body>
+
+</html>
