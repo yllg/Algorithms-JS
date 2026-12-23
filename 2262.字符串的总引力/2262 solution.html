@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 方法一：贡献法
+        // 时间复杂度：O(n)
+        // 时间复杂度：O(∣Σ∣)
+        var appealSum = function (s) {
+            const last = new Array(26).fill(-1);
+            const n = s.length;
+            let ans = 0;
+            for (let i = 0; i < n; i++) {
+                const c = s.charCodeAt(i) - 97;
+                ans += (i - last[c]) * (n - i);
+                last[c] = i;
+            }
+            return ans;
+        };
+
+        // 方法二：增量法
+        // 时间复杂度：O(n)
+        // 时间复杂度：O(∣Σ∣)
+        var appealSum = function (s) {
+            const last = new Array(26).fill(-1);
+            let ans = 0;
+            let sum = 0;
+            for (let i = 0; i < s.length; i++) {
+                const c = s.charCodeAt(i) - 97;
+                sum += i - last[c];
+                ans += sum;
+                last[c] = i;
+            }
+            return ans;
+        };
+
+
+    </script>
+</body>
+
+</html>
