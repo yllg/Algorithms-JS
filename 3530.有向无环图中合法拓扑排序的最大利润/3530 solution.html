@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 方法一：状态压缩动态规划
+        // 时间复杂度：O(n×2^n)
+        // 空间复杂度：O(2^n)
+        var maxProfit = function (n, edges, score) {
+            const pre = new Array(n).fill(0);
+            for (const e of edges) {
+                pre[e[1]] |= 1 << e[0];
+            }
+
+            const total = 1 << n;
+            const f = new Array(total).fill(-1);
+            f[0] = 0;
+
+            for (let s = 0; s < total; s++) {
+                if (f[s] === -1) {
+                    continue;
+                }
+                let pos = popcount(s) + 1;
+                for (let v = 0; v < n; v++) {
+                    if (((s >> v) & 1) === 1 || (s & pre[v]) !== pre[v]) {
+                        continue;
+                    }
+                    const t = s | (1 << v);
+                    f[t] = Math.max(f[t], f[s] + pos * score[v]);
+                }
+            }
+            return f[total - 1];
+        };
+
+        function popcount(x) {
+            let c = 0;
+            while (x) {
+                x &= x - 1;
+                c++;
+            }
+            return c;
+        }
+
+        // test
+        let n = 2, edges = [[0, 1]], score = [2, 3]
+        console.log(maxProfit(n, edges, score));
+    </script>
+</body>
+
+</html>
