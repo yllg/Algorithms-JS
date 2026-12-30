@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 方法一：哈希表
+        // 时间复杂度：O(∑i ni)
+        // 空间复杂度：O(∑i ni)
+        var kthDistinct = function (arr, k) {
+            // 维护 arr 中每个字符串的频数
+            const freq = new Map();
+            for (const s of arr) {
+                freq.set(s, (freq.get(s) || 0) + 1);
+            }
+            // 遍历 arr 寻找第 k 个独一无二的字符串
+            for (const s of arr) {
+                if (freq.get(s) === 1) {
+                    --k;
+                    if (k === 0) {
+                        return s;
+                    }
+                }
+            }
+            return "";
+        };
+
+        // test
+        let arr = ["d", "b", "c", "b", "c", "a"], k = 2
+        console.log(kthDistinct(arr, k));
+    </script>
+</body>
+
+</html>
